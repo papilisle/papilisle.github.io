@@ -23,6 +23,22 @@ test("anchors resolve and only public project paths are referenced", () => {
     if (/^(mailto:|https:\/\/papilisle\.com\/$|\?)/.test(path)) continue;
     if (path.startsWith("#")) assert.ok(html.includes('id="' + path.slice(1) + '"'), path);
     else if (path.startsWith("/")) assert.match(path, /^\/contour\//);
-    else assert.ok(existsSync(path), path);
+    else assert.ok(existsSync(path.split("?")[0]), path);
   }
+});
+
+test("both languages have dark app previews alongside the light screenshots", () => {
+  for (const lang of ["zh", "en"]) {
+    for (const view of ["map", "today"]) {
+      const name = lang + "-" + view;
+      assert.ok(html.includes("/contour/assets/screens/" + name + ".webp"));
+      assert.ok(html.includes(name + "-dark.webp"));
+    }
+  }
+});
+
+test("the theme switch can be reached by keyboard and named in both languages", () => {
+  assert.match(html, /<button[^>]+id="theme"/);
+  assert.match(html, /深色模式/);
+  assert.match(html, /Dark mode/);
 });
