@@ -28,6 +28,7 @@ test("anchors resolve and only public project paths are referenced", () => {
 });
 
 test("both languages have dark app previews alongside the light screenshots", () => {
+  assert.equal(html.match(/\bPro\b|免费版|付费版/gi), null);
   for (const lang of ["zh", "en"]) {
     for (const view of ["map", "today"]) {
       const name = lang + "-" + view;
