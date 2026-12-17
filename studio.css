@@ -638,3 +638,6 @@ footer a:hover {
     font-size: 15px;
   }
 }
+.product + .product {
+  margin-top: 28px;
+}

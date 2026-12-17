@@ -22,7 +22,7 @@ test("anchors resolve and only public project paths are referenced", () => {
   for (const [, path] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^(mailto:|https:\/\/papilisle\.com\/$|\?)/.test(path)) continue;
     if (path.startsWith("#")) assert.ok(html.includes('id="' + path.slice(1) + '"'), path);
-    else if (path.startsWith("/")) assert.match(path, /^\/contour\//);
+    else if (path.startsWith("/")) assert.match(path, /^\/(contour|cloakedit)\//);
     else assert.ok(existsSync(path.split("?")[0]), path);
   }
 });
@@ -42,4 +42,14 @@ test("the theme switch can be reached by keyboard and named in both languages", 
   assert.match(html, /<button[^>]+id="theme"/);
   assert.match(html, /深色模式/);
   assert.match(html, /Dark mode/);
+});
+
+test("CloakEdit has an entry with icons, screenshots and a link in both languages", () => {
+  for (const lang of ["zh", "en"]) {
+    assert.ok(html.includes('href="/cloakedit/?lang=' + lang + '"'));
+    for (const view of ["face-editor", "video-timeline"]) assert.ok(html.includes("/cloakedit/assets/screens/" + lang + "-" + view + ".webp"));
+  }
+  assert.match(html, /匿影/);
+  assert.match(html, /\/cloakedit\/assets\/cloakedit\.webp/);
+  assert.match(html, /\/cloakedit\/assets\/cloakedit-dark\.webp/);
 });

@@ -6,7 +6,7 @@
     <title>Papilisle Studio · 蝶屿工作室</title>
     <meta
       name="description"
-      content="Papilisle is an independent app studio. Meet Contour, a private way to track your measurements and see how they change."
+      content="Papilisle is an independent app studio. Meet Contour for tracking your measurements, and CloakEdit for hiding faces, plates and location before you share."
     />
     <meta name="theme-color" content="#fffdf7" />
     <link rel="canonical" href="https://papilisle.com/" />
@@ -18,7 +18,7 @@
         document.documentElement.lang = "zh";
         document.title = "蝶屿工作室 · Papilisle Studio";
         document.querySelector('meta[name="description"]').content =
-          "蝶屿是一家独立应用工作室。来看看我们的作品「体廓」，记录体重和围度，看见身体的变化。";
+          "蝶屿是一家独立应用工作室。来看看我们的作品：记录体重和围度的「体廓」，以及分享前遮住人脸、车牌和位置的「匿影」。";
       }
 
       const system = window.matchMedia("(prefers-color-scheme: dark)");
@@ -42,7 +42,7 @@
       applyTheme();
       system.addEventListener("change", applyTheme);
     </script>
-    <link rel="stylesheet" href="studio.css?v=2" />
+    <link rel="stylesheet" href="studio.css?v=3" />
   </head>
   <body id="top">
     <header>
@@ -309,6 +309,74 @@
                 class="day"
                 lang="zh"
                 src="/contour/assets/screens/zh-today.webp"
+                width="880"
+                height="1912"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="product">
+          <div class="details">
+            <div class="product-name">
+              <img class="night" src="/cloakedit/assets/cloakedit-dark.webp" alt="" width="70" height="70" loading="lazy" />
+              <img class="day" src="/cloakedit/assets/cloakedit.webp" alt="" width="70" height="70" loading="lazy" />
+              <h3>
+                <span lang="zh">匿影 <small>CloakEdit</small></span
+                ><span lang="en">CloakEdit</span>
+              </h3>
+            </div>
+            <p lang="zh">
+              想发街拍，又怕路人和车牌入镜？分享前遮住人脸、车牌和敏感文字，清除照片里的位置，全部在 iPhone 本机完成。
+            </p>
+            <p lang="en">
+              Want to post a street shot without strangers’ faces or license plates? Cover them and remove the
+              location before you share, all on your iPhone.
+            </p>
+            <a lang="zh" href="/cloakedit/?lang=zh">了解匿影</a>
+            <a lang="en" href="/cloakedit/?lang=en">Explore CloakEdit</a>
+          </div>
+          <div class="screens" aria-hidden="true">
+            <svg viewBox="0 0 440 420" fill="none" stroke-linecap="round">
+              <path
+                d="M9 102Q0 228 110 214C168 209 153 145 117 176C72 219 181 324 364 209Q432 163 452 128"
+                stroke="#92b0ed"
+                stroke-width="2.5"
+                stroke-dasharray="7 9"
+              />
+              <path d="M419 53Q424 72 440 74Q421 79 419 96Q414 79 399 75Q415 72 419 53" fill="#ffc425" />
+            </svg>
+            <div class="phone">
+              <img
+                lang="en"
+                src="/cloakedit/assets/screens/en-face-editor.webp"
+                width="880"
+                height="1912"
+                alt=""
+                loading="lazy"
+              />
+              <img
+                lang="zh"
+                src="/cloakedit/assets/screens/zh-face-editor.webp"
+                width="880"
+                height="1912"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div class="phone">
+              <img
+                lang="en"
+                src="/cloakedit/assets/screens/en-video-timeline.webp"
+                width="880"
+                height="1912"
+                alt=""
+                loading="lazy"
+              />
+              <img
+                lang="zh"
+                src="/cloakedit/assets/screens/zh-video-timeline.webp"
                 width="880"
                 height="1912"
                 alt=""
