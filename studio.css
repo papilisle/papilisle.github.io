@@ -289,7 +289,10 @@ h2 svg {
   overflow: hidden;
   display: flex;
   align-items: center;
+  --accent: var(--blue);
+  --accent-hover: var(--hover);
   background: var(--panel);
+  color: var(--ink);
   border-radius: 34px;
   min-height: 355px;
 }
@@ -327,7 +330,7 @@ small {
   display: inline-flex;
   align-items: center;
   gap: 20px;
-  background: var(--blue);
+  background: var(--accent);
   color: var(--button-text);
   border-radius: 100px;
   font-weight: 600;
@@ -345,7 +348,7 @@ small {
   font-weight: 400;
 }
 .details a:hover {
-  background: var(--hover);
+  background: var(--accent-hover);
 }
 .screens {
   position: absolute;
@@ -640,4 +643,246 @@ footer a:hover {
 }
 .product + .product {
   margin-top: 28px;
+}
+
+/* Each app keeps the shared card (icon, name, pitch, button, two phones) and dresses it in the
+   look of its own site, so the list reads as three different products. */
+.details .kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: 0.07em;
+}
+
+/* Contour: sky blue, contour rings behind the phones and a measuring tape along the edge. */
+.contour .kicker::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+}
+.contour .rings {
+  stroke: #6f9dea;
+  stroke-width: 1.6;
+  opacity: 0.5;
+}
+.contour::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56%;
+  height: 16px;
+  z-index: -1;
+  opacity: 0.55;
+  background:
+    repeating-linear-gradient(90deg, var(--rule) 0 2px, transparent 2px 50px) 24px 100% / 100% 16px no-repeat,
+    repeating-linear-gradient(90deg, var(--rule) 0 1.5px, transparent 1.5px 10px) 24px 100% / 100% 8px no-repeat;
+  mask-image: linear-gradient(90deg, #000 70%, transparent);
+}
+
+/* CloakEdit: indigo, phones upright inside a viewfinder, a mosaic corner, layout mirrored. */
+.cloakedit {
+  --accent: #3d4ef5;
+  --accent-hover: #2c3bd6;
+  --ink: #141a3a;
+  --copy: #4b5378;
+  --hint: #555d7d;
+  --mask: #1c2348;
+  --on-mask: #fff;
+  --panel: linear-gradient(250deg, #f4f5ff 20%, #e6e8ff 60%, #cdd2fc);
+  flex-direction: row-reverse;
+}
+.cloakedit .details {
+  padding-left: 3%;
+  padding-right: 3%;
+}
+.cloakedit .kicker {
+  padding: 4px 12px;
+  border-radius: 7px;
+  background: var(--mask);
+  color: var(--on-mask);
+  font-size: 13px;
+}
+.cloakedit .screens {
+  right: auto;
+  left: 4.5%;
+  top: 7%;
+}
+.cloakedit .viewfinder {
+  stroke: var(--accent);
+  opacity: 0.6;
+}
+.cloakedit .phone {
+  transform: none;
+  top: 10%;
+  left: 6%;
+  width: 42%;
+}
+.cloakedit .phone + .phone {
+  transform: none;
+  top: 21%;
+  left: 52%;
+}
+.mosaic {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 170px;
+  z-index: -1;
+  fill: var(--accent);
+}
+
+/* WayLedger: a boarding pass on cream paper, inked outline, dashed route to an amber dot. */
+.wayledger {
+  --ink: #1e2b45;
+  --copy: #55607a;
+  --hint: #55607a;
+  --accent: #1e5eff;
+  --accent-hover: #0f49dc;
+  --paper: #fff7e8;
+  --shadow: #bfd3ff;
+  --amber: #f59e0b;
+  align-items: stretch;
+  border: 2.5px solid var(--ink);
+  border-radius: 26px;
+  box-shadow: 8px 8px 0 var(--shadow);
+  margin-right: 8px;
+  margin-bottom: 8px;
+  background: var(--paper);
+  font-family:
+    ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "PingFang SC", system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+}
+.wayledger .details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-right: 2%;
+  border-right: 2.5px dashed var(--ink);
+}
+.wayledger .kicker {
+  color: var(--copy);
+  font:
+    600 13px/1.4 ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.wayledger .kicker::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--amber);
+  border: 2px solid var(--ink);
+}
+.wayledger .product-name img {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+.wayledger .details a {
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.wayledger .route {
+  stroke: var(--ink);
+}
+.wayledger .route .from {
+  fill: var(--paper);
+}
+.wayledger .route .to {
+  fill: var(--amber);
+}
+.wayledger .phone {
+  background: var(--ink);
+  box-shadow: 7px 7px 0 var(--shadow);
+}
+:root[data-theme="dark"] .contour .rings {
+  stroke: #8fb9ff;
+  opacity: 0.3;
+}
+:root[data-theme="dark"] .cloakedit {
+  --accent: #aab3ff;
+  --accent-hover: #c9cfff;
+  --ink: #f3f4ff;
+  --copy: #c9cdee;
+  --hint: #b9bfe6;
+  --mask: #dfe3ff;
+  --on-mask: #141a3a;
+  --button-text: #10143a;
+  --panel: linear-gradient(250deg, #1b1f4a 20%, #252a66 60%, #343a8c);
+}
+:root[data-theme="dark"] .cloakedit .phone {
+  box-shadow:
+    0 0 0 1px #8f97d9,
+    0 14px 26px #05071c80;
+}
+:root[data-theme="dark"] .wayledger {
+  --ink: #fff3dc;
+  --copy: #b7c1d8;
+  --hint: #b7c1d8;
+  --accent: #9db9ff;
+  --accent-hover: #c0d2ff;
+  --button-text: #0f1a30;
+  --paper: #1a2742;
+  --shadow: #3a5390;
+  --amber: #fbbf24;
+}
+:root[data-theme="dark"] .wayledger .phone {
+  background: #060e1c;
+  box-shadow:
+    0 0 0 2px var(--ink),
+    8px 8px 0 var(--shadow);
+}
+@media (max-width: 980px) {
+  .mosaic {
+    width: 130px;
+  }
+}
+@media (max-width: 760px) {
+  .details .kicker {
+    margin-bottom: 14px;
+    font-size: 13px;
+  }
+  .contour::after {
+    width: 100%;
+  }
+  .cloakedit .details {
+    padding-inline: 8%;
+  }
+  .cloakedit .screens {
+    left: auto;
+    top: auto;
+    margin-bottom: 26px;
+  }
+  .mosaic {
+    width: 100px;
+  }
+  .wayledger {
+    border-radius: 22px;
+    box-shadow: 6px 6px 0 var(--shadow);
+    margin-right: 6px;
+  }
+  .wayledger .details {
+    display: block;
+    border-right: 0;
+    border-bottom: 2.5px dashed var(--ink);
+    padding-right: 8%;
+    padding-bottom: 28px;
+  }
+  .wayledger .screens {
+    margin-top: 26px;
+  }
 }

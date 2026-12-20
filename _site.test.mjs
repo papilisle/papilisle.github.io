@@ -63,3 +63,13 @@ test("WayLedger has an entry with icons, screenshots and a link in both language
   assert.match(html, /\/wayledger\/assets\/wayledger\.webp/);
   assert.match(html, /\/wayledger\/assets\/wayledger-dark\.webp/);
 });
+
+test("each app card carries its own look and a tagline in both languages", () => {
+  const css = readFileSync("studio.css", "utf8");
+  for (const app of ["contour", "cloakedit", "wayledger"]) {
+    const card = html.split('<article class="product ' + app + '">')[1]?.split("</article>")[0];
+    assert.ok(card, app + " card");
+    assert.match(card, /<p class="kicker" lang="zh">[^<]+<\/p>\s*<p class="kicker" lang="en">[^<]+<\/p>/);
+    assert.ok(css.includes("." + app + " "), app + " styles");
+  }
+});

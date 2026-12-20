@@ -42,7 +42,7 @@
       applyTheme();
       system.addEventListener("change", applyTheme);
     </script>
-    <link rel="stylesheet" href="studio.css?v=3" />
+    <link rel="stylesheet" href="studio.css?v=4" />
   </head>
   <body id="top">
     <header>
@@ -204,8 +204,10 @@
           </svg>
           <span lang="zh">我们的作品</span><span lang="en">Our apps</span>
         </h2>
-        <article class="product">
+        <article class="product contour">
           <div class="details">
+            <p class="kicker" lang="zh">体重与围度记录</p>
+            <p class="kicker" lang="en">Weight &amp; measurements</p>
             <div class="product-name">
               <img class="night" src="contour-dark.webp" alt="" width="70" height="70" loading="lazy" />
               <img class="day" src="/contour/assets/contour.svg" alt="" width="70" height="70" />
@@ -230,12 +232,12 @@
           </div>
           <div class="screens" aria-hidden="true">
             <svg viewBox="0 0 440 420" fill="none" stroke-linecap="round">
-              <path
-                d="M9 102Q0 228 110 214C168 209 153 145 117 176C72 219 181 324 364 209Q432 163 452 128"
-                stroke="#92b0ed"
-                stroke-width="2.5"
-                stroke-dasharray="7 9"
-              />
+              <g class="rings" transform="rotate(-14 236 214)">
+                <ellipse cx="236" cy="214" rx="118" ry="96" />
+                <ellipse cx="236" cy="214" rx="164" ry="136" />
+                <ellipse cx="236" cy="214" rx="212" ry="178" />
+                <ellipse cx="236" cy="214" rx="262" ry="222" />
+              </g>
               <path d="M217 21l-6-16m18 14 4-16m6 24 14-12" stroke="#346ed5" stroke-width="4" />
               <path d="M419 53Q424 72 440 74Q421 79 419 96Q414 79 399 75Q415 72 419 53" fill="#ffc425" />
             </svg>
@@ -317,8 +319,15 @@
             </div>
           </div>
         </article>
-        <article class="product">
+        <article class="product cloakedit">
+          <svg class="mosaic" aria-hidden="true" viewBox="0 0 100 80">
+            <path opacity=".5" d="M80 60h20v20H80z" /><path opacity=".3" d="M60 60h20v20H60zM80 40h20v20H80z" />
+            <path opacity=".16" d="M40 60h20v20H40zM60 40h20v20H60zM80 20h20v20H80z" />
+            <path opacity=".08" d="M20 60h20v20H20zM40 40h20v20H40zM80 0h20v20H80zM0 60h20v20H0zM60 20h20v20H60z" />
+          </svg>
           <div class="details">
+            <p class="kicker" lang="zh">照片和视频隐私编辑</p>
+            <p class="kicker" lang="en">Photo &amp; video privacy</p>
             <div class="product-name">
               <img class="night" src="/cloakedit/assets/cloakedit-dark.webp" alt="" width="70" height="70" loading="lazy" />
               <img class="day" src="/cloakedit/assets/cloakedit.webp" alt="" width="70" height="70" loading="lazy" />
@@ -338,14 +347,8 @@
             <a lang="en" href="/cloakedit/?lang=en">Explore CloakEdit</a>
           </div>
           <div class="screens" aria-hidden="true">
-            <svg viewBox="0 0 440 420" fill="none" stroke-linecap="round">
-              <path
-                d="M9 102Q0 228 110 214C168 209 153 145 117 176C72 219 181 324 364 209Q432 163 452 128"
-                stroke="#92b0ed"
-                stroke-width="2.5"
-                stroke-dasharray="7 9"
-              />
-              <path d="M419 53Q424 72 440 74Q421 79 419 96Q414 79 399 75Q415 72 419 53" fill="#ffc425" />
+            <svg class="viewfinder" viewBox="0 0 440 420" fill="none" stroke-linecap="round" stroke-width="5">
+              <path d="M4 78V52Q4 24 32 24H58M382 24H408Q436 24 436 52V78M436 342V368Q436 396 408 396H382M58 396H32Q4 396 4 368V342" />
             </svg>
             <div class="phone">
               <img
@@ -385,8 +388,10 @@
             </div>
           </div>
         </article>
-        <article class="product">
+        <article class="product wayledger">
           <div class="details">
+            <p class="kicker" lang="zh">行程与报销记录</p>
+            <p class="kicker" lang="en">Trips &amp; expenses</p>
             <div class="product-name">
               <img class="night" src="/wayledger/assets/wayledger-dark.webp" alt="" width="70" height="70" loading="lazy" />
               <img class="day" src="/wayledger/assets/wayledger.webp" alt="" width="70" height="70" loading="lazy" />
@@ -406,14 +411,10 @@
             <a lang="en" href="/wayledger/?lang=en">Explore WayLedger</a>
           </div>
           <div class="screens" aria-hidden="true">
-            <svg viewBox="0 0 440 420" fill="none" stroke-linecap="round">
-              <path
-                d="M9 102Q0 228 110 214C168 209 153 145 117 176C72 219 181 324 364 209Q432 163 452 128"
-                stroke="#92b0ed"
-                stroke-width="2.5"
-                stroke-dasharray="7 9"
-              />
-              <path d="M419 53Q424 72 440 74Q421 79 419 96Q414 79 399 75Q415 72 419 53" fill="#ffc425" />
+            <svg class="route" viewBox="0 0 440 420" fill="none" stroke-linecap="round" stroke-width="3">
+              <path d="M44 6C150 -20 300 -12 402 36" stroke-dasharray="3 12" />
+              <circle class="from" cx="32" cy="10" r="10" />
+              <circle class="to" cx="414" cy="44" r="15" />
             </svg>
             <div class="phone">
               <img
