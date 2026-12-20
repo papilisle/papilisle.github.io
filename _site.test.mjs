@@ -22,7 +22,7 @@ test("anchors resolve and only public project paths are referenced", () => {
   for (const [, path] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^(mailto:|https:\/\/papilisle\.com\/$|\?)/.test(path)) continue;
     if (path.startsWith("#")) assert.ok(html.includes('id="' + path.slice(1) + '"'), path);
-    else if (path.startsWith("/")) assert.match(path, /^\/(contour|cloakedit)\//);
+    else if (path.startsWith("/")) assert.match(path, /^\/(contour|cloakedit|wayledger)\//);
     else assert.ok(existsSync(path.split("?")[0]), path);
   }
 });
@@ -52,4 +52,14 @@ test("CloakEdit has an entry with icons, screenshots and a link in both language
   assert.match(html, /匿影/);
   assert.match(html, /\/cloakedit\/assets\/cloakedit\.webp/);
   assert.match(html, /\/cloakedit\/assets\/cloakedit-dark\.webp/);
+});
+
+test("WayLedger has an entry with icons, screenshots and a link in both languages", () => {
+  for (const lang of ["zh", "en"]) {
+    assert.ok(html.includes('href="/wayledger/?lang=' + lang + '"'));
+    for (const view of ["timeline", "folio"]) assert.ok(html.includes("/wayledger/assets/screens/" + lang + "-" + view + ".webp"));
+  }
+  assert.match(html, /差旅小记/);
+  assert.match(html, /\/wayledger\/assets\/wayledger\.webp/);
+  assert.match(html, /\/wayledger\/assets\/wayledger-dark\.webp/);
 });
