@@ -20,7 +20,7 @@ test("language switches and the public project lead to the selected language", (
 
 test("anchors resolve and only public project paths are referenced", () => {
   for (const [, path] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    if (/^(mailto:|https:\/\/papilisle\.com\/$|\?)/.test(path)) continue;
+    if (/^(mailto:|https:\/\/papilisle\.com\/$|https:\/\/apps\.apple\.com\/app\/id\d+$|\?)/.test(path)) continue;
     if (path.startsWith("#")) assert.ok(html.includes('id="' + path.slice(1) + '"'), path);
     else if (path.startsWith("/")) assert.match(path, /^\/(contour|cloakedit|wayledger)\//);
     else assert.ok(existsSync(path.split("?")[0]), path);
@@ -50,6 +50,8 @@ test("CloakEdit has an entry with icons, screenshots and a link in both language
     for (const view of ["face-editor", "video-timeline"]) assert.ok(html.includes("/cloakedit/assets/screens/" + lang + "-" + view + ".webp"));
   }
   assert.match(html, /匿影/);
+  assert.ok(html.includes('href="https://apps.apple.com/app/id6846910376"'));
+  assert.ok(html.includes("/cloakedit/assets/app-store-qr.svg"));
   assert.match(html, /\/cloakedit\/assets\/cloakedit\.webp/);
   assert.match(html, /\/cloakedit\/assets\/cloakedit-dark\.webp/);
 });

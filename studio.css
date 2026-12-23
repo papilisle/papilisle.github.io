@@ -886,3 +886,45 @@ footer a:hover {
     margin-top: 26px;
   }
 }
+
+/* App Store link and QR code. They sit above the link that covers the whole card. */
+.get {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 20px;
+}
+.details a.store {
+  position: relative;
+  z-index: 1;
+  padding: 10px 0;
+  background: none;
+  color: var(--accent);
+  gap: 8px;
+}
+.details a.store::after {
+  content: "↗";
+  font-size: 18px;
+}
+.details a.store:hover {
+  background: none;
+  text-decoration: underline;
+}
+.qr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--hint);
+  font-size: 13px;
+}
+.qr img {
+  border-radius: 10px;
+}
+@media (max-width: 760px) {
+  .get {
+    margin-top: 10px;
+  }
+  .qr {
+    display: none;
+  }
+}
